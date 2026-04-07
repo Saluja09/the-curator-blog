@@ -99,21 +99,73 @@
 }
 
 /* ===== BASE STYLES ===== */
-* {
-  box-sizing: border-box;
-}
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* ── Tailwind v4 preflight fix ──
+   v4 sets border-color: currentColor by default which causes every element
+   with a bare `border` class to render a harsh dark outline. Override the
+   preflight default with a neutral transparent so only explicitly-set border
+   colors (e.g. border-[rgba(...)], border-gray-200) show through. */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-color: rgba(177, 178, 178, 0.2);
+  }
 
-body {
-  background-color: #fbf9f8;
-  color: #303333;
-  font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #fbf9f8;
+    color: #303333;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Form element resets — removes harsh browser chrome */
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    appearance: none;
+    background-color: transparent;
+    border: 1px solid rgba(177, 178, 178, 0.3);
+    border-radius: 0.5rem;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #af5cfe;
+    box-shadow: 0 0 0 3px rgba(175, 92, 254, 0.1);
+  }
+
+  /* Disabled form elements */
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #eeeeed;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  /* Remove number input spinners */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }
 
 /* ===== TYPOGRAPHY ===== */
